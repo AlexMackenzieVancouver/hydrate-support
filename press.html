@@ -20,6 +20,7 @@
   h2 { margin:32px 0 10px; font-size:22px; }
   .card { background:var(--white); border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin:14px 0; }
   .muted { color:var(--muted); }
+  .demo-video { display:block; width:min(100%,360px); height:auto; aspect-ratio:9 / 16; background:#061b25; border-radius:8px; }
   footer { border-top:1px solid var(--line); margin-top:40px; color:var(--muted); font-size:14px; }
 </style>
 </head>
@@ -35,6 +36,18 @@
 <main>
   <h1>Press &amp; Coverage</h1>
   <p class="muted">Product facts, assets, and editorial coverage for Hydrate: Electrolyte Tracker (iPhone and Apple Watch).</p>
+
+  <section id="apple-watch-demo" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Apple Watch quick demo</h2>
+    <div class="card">
+      <p id="demo-summary">Save your usual mix on your iPhone, then log it from your Apple Watch. Hydrate tracks the fluid and sodium together. Daily logging is free. Sample drink shown.</p>
+      <video class="demo-video" width="1080" height="1920" controls playsinline preload="none"
+        poster="media/apple-watch-mix-demo-poster.jpg" aria-labelledby="demo-heading" aria-describedby="demo-summary">
+        <source src="media/apple-watch-mix-demo.mp4" type="video/mp4">
+      </video>
+      <p><a href="media/apple-watch-mix-demo.mp4">Open the 15-second video (MP4)</a> · <a href="https://apps.apple.com/ca/app/id6760869789">View Hydrate on the App Store</a></p>
+    </div>
+  </section>
 
   <h2>Featured Coverage</h2>
   <div class="card">
