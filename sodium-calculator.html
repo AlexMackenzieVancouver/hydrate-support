@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6760869789">
+<title>Electrolyte Drink Sodium Calculator (mg per bottle and litre)</title>
+<meta name="description" content="Work out how much sodium is in your electrolyte bottle, per litre and across a run. Use the numbers on your label, or convert grams of salt to mg of sodium.">
+<link rel="canonical" href="https://alexmackenzievancouver.github.io/hydrate-support/sodium-calculator.html">
+<link rel="icon" href="assets/icon-192.png">
+<meta property="og:title" content="Electrolyte Drink Sodium Calculator">
+<meta property="og:description" content="Sodium per bottle, per litre and across a run, from the numbers on your label.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexmackenzievancouver.github.io/hydrate-support/sodium-calculator.html">
+<meta property="og:image" content="https://alexmackenzievancouver.github.io/hydrate-support/assets/og-today.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Electrolyte Drink Sodium Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://alexmackenzievancouver.github.io/hydrate-support/sodium-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  :root { --ink:#13201f; --muted:#526665; --teal:#1f6f6b; --aqua:#eaf7f7; --line:#d9e4e1; --field:#7f9693; --paper:#fbfdfc; --white:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  a { color:var(--teal); }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px clamp(20px,4vw,56px); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  .navlinks { display:flex; gap:18px; }
+  .navlinks a { font-weight:700; text-decoration:none; }
+  main { width:min(860px,100%); margin:0 auto; padding:44px clamp(20px,4vw,40px) 64px; }
+  h1 { margin:0; font-size:clamp(32px,5vw,48px); line-height:1.1; text-wrap:balance; }
+  h2 { margin:44px 0 10px; font-size:26px; line-height:1.2; }
+  .lede { max-width:640px; margin:14px 0 28px; font-size:19px; color:var(--muted); }
+  fieldset { border:0; margin:0; padding:0; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  label { display:block; font-weight:700; }
+  .hint { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  input,select { width:100%; min-height:48px; margin-top:6px; padding:0 12px; font:inherit; color:var(--ink); background:var(--white); border:1px solid var(--field); border-radius:8px; }
+  input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  .result { margin-top:26px; padding:24px; background:var(--aqua); border-radius:8px; font-variant-numeric:tabular-nums; }
+  .big { font-size:40px; font-weight:800; line-height:1.1; }
+  .result p { margin:6px 0 0; }
+  .button { display:inline-flex; align-items:center; min-height:52px; margin-top:16px; padding:0 22px; border-radius:8px; background:var(--teal); color:var(--white); text-decoration:none; font-weight:800; }
+  footer { padding:24px clamp(20px,4vw,56px); color:var(--muted); border-top:1px solid var(--line); font-size:14px; }
+  @media (max-width:480px) { .navlinks a:first-child { display:none; } }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="">Hydrate</a>
+  <div class="navlinks"><a href="./">The app</a><a href="support.html">Support</a></div>
+</nav>
+<main>
+  <h1>How much sodium is in your bottle?</h1>
+  <p class="lede">Enter what’s on your electrolyte label. You’ll get the sodium per bottle, per litre and for the whole outing.</p>
+  <fieldset aria-label="Your mix">
+    <div class="grid">
+      <label>Sodium per serving<span class="hint">mg, from the label</span><input id="mg" type="number" inputmode="decimal" min="0" max="10000" step="10" value="500"></label>
+      <label>Servings per bottle<span class="hint">scoops, sticks or tabs</span><input id="servings" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="1"></label>
+      <label>Bottle size<span class="hint">how much water you mix it with</span><input id="size" type="number" inputmode="decimal" min="1" max="5000" step="any" value="500"></label>
+      <label>Unit<span class="hint">for the bottle size</span><select id="unit"><option value="ml">mL</option><option value="oz">US fl oz</option></select></label>
+      <label>Bottles<span class="hint">for this run, ride or shift</span><input id="bottles" type="number" inputmode="decimal" min="0" max="50" step="0.5" value="2"></label>
+    </div>
+  </fieldset>
+  <div class="result" aria-live="polite">
+    <div class="big" id="perBottle">500 mg per bottle</div>
+    <p id="perLitre">1,000 mg per litre</p>
+    <p id="total">1,000 mg of sodium and 1,000 mL of fluid in total</p>
+  </div>
+
+  <h2>Convert salt to sodium</h2>
+  <p>Table salt is about 39% sodium by weight, so 1 g of salt has roughly 393 mg of sodium. Labels in some countries list salt and others list sodium, which makes two mixes look very different when they aren’t.</p>
+  <div class="grid">
+    <label>Salt<span class="hint">grams</span><input id="salt" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1"></label>
+    <div class="result" style="margin-top:0" aria-live="polite"><div class="big" id="saltOut">393 mg sodium</div></div>
+  </div>
+
+  <h2>Log that bottle in one tap</h2>
+  <p>Hydrate is a free iPhone and Apple Watch app. Save your bottle once with its sodium, and one tap adds the fluid and the sodium to your day.</p>
+  <a class="button" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_sodium_calc&amp;mt=8">Get Hydrate on the App Store</a>
+
+  <h2>What this doesn’t tell you</h2>
+  <p>It does the arithmetic on your label. It can’t tell you how much sodium you need, because sweat rate and sweat sodium vary a lot between people. If you have high blood pressure, kidney or heart disease, or a doctor has set you a sodium limit, follow their advice.</p>
+</main>
+<footer>General information, not medical advice. <a href="./">Hydrate</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
+<script>
+(function () {
+  var id = function (x) { return document.getElementById(x); };
+  var num = function (x) { var v = parseFloat(id(x).value); return isFinite(v) && v > 0 ? v : 0; };
+  var fmt = function (v) { return Math.round(v).toLocaleString('en-US'); };
+  function update() {
+    var ml = num('size') * (id('unit').value === 'oz' ? 29.5735 : 1);
+    var perBottle = num('mg') * num('servings');
+    var bottles = num('bottles');
+    id('perBottle').textContent = fmt(perBottle) + ' mg per bottle';
+    id('perLitre').textContent = ml ? fmt(perBottle / ml * 1000) + ' mg per litre' : 'Enter a bottle size to see mg per litre';
+    var fluid = id('unit').value === 'oz' ? fmt(num('size') * bottles) + ' US fl oz' : fmt(ml * bottles) + ' mL';
+    id('total').textContent = fmt(perBottle * bottles) + ' mg of sodium and ' + fluid + ' of fluid in total';
+    id('saltOut').textContent = fmt(num('salt') * 22.99 / 58.44 * 1000) + ' mg sodium';
+  }
+  id('unit').addEventListener('change', function () {
+    var v = num('size');
+    id('size').value = id('unit').value === 'oz' ? Math.round(v / 29.5735 * 10) / 10 : Math.round(v * 29.5735);
+    update();
+  });
+  ['mg','servings','size','bottles','salt'].forEach(function (x) { id(x).addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>

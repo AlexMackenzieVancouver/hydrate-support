@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6760869789">
 <title>Hydrate: Electrolyte Tracker for iPhone and Apple Watch</title>
-<meta name="description" content="Hydrate is a privacy-first electrolyte, water, and caffeine tracker for iPhone and Apple Watch with sodium tracking from logged drinks, paced reminders, widgets, and one-tap logging.">
+<meta name="description" content="Log water, electrolyte mixes and coffee in one tap on iPhone or Apple Watch. See fluid, sodium and caffeine together. Daily logging is free, with no account.">
 <meta property="og:title" content="Hydrate: Electrolyte Tracker">
 <meta property="og:description" content="Track water, electrolyte mixes, coffee, and tea together — fluid, sodium from logged drinks, and caffeine in one tap.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="Docs/Marketing/assets/hydrate-og.png">
+<meta property="og:image" content="https://alexmackenzievancouver.github.io/hydrate-support/assets/og-today.png">
+<meta property="og:url" content="https://alexmackenzievancouver.github.io/hydrate-support/">
+<link rel="icon" href="assets/icon-192.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://alexmackenzievancouver.github.io/hydrate-support/">
 <style>
@@ -97,7 +99,7 @@
   .feature h3 { margin:0 0 8px; font-size:20px; }
   .feature p { margin:0; color:var(--muted); }
   .showcase { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:start; }
-  .showcase img { width:100%; border-radius:8px; border:1px solid var(--line); background:var(--white); }
+  .showcase img { width:100%; height:auto; border-radius:8px; border:1px solid var(--line); background:var(--white); }
   .privacy { background:var(--aqua); }
   .cta { background:var(--ink); color:var(--white); }
   .cta .lede { color:#cfe2df; }
@@ -131,9 +133,9 @@
 </head>
 <body>
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href="./"><img src="Hydrate/launch-assets/icon/icon-1024.png" alt="">Hydrate</a>
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="">Hydrate</a>
   <div class="navlinks">
-    <a href="press.html">Press</a>
+    <a href="sodium-calculator.html">Calculator</a>
     <a href="support.html">Support</a>
     <a href="privacy.html">Privacy</a>
   </div>
@@ -144,7 +146,7 @@
     <h1>Hydrate: Electrolyte Tracker</h1>
     <p>Track water, electrolyte mixes, and coffee in one tap on iPhone or Apple Watch — see fluid, sodium from logged drinks, and caffeine together.</p>
     <div class="actions">
-      <a class="button primary" href="https://apps.apple.com/app/id6760869789">Download on the App Store</a>
+      <a class="button primary" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_home_hero&amp;mt=8">Download on the App Store</a>
       <a class="button secondary" href="#features">See Features</a>
     </div>
   </div>
@@ -152,12 +154,12 @@
 <main>
   <section id="features">
     <div class="section-inner">
-      <h2>Built for real drinks and real days.</h2>
-      <p class="lede">Hydrate focuses on fast daily logging without accounts, tracking pixels, or pressure tactics.</p>
+      <h2>One tap for the drink you always have.</h2>
+      <p class="lede">Save your usual drink once, with the sodium from its label. After that, log it from your phone, your watch or a widget.</p>
       <div class="features">
         <article class="feature">
-          <h3>Clear goal credit</h3>
-          <p>Water, coffee, tea, juice, milk, sports drinks, and alcohol do not all count the same. Hydrate shows the difference as you log.</p>
+          <h3>Sodium beside your water</h3>
+          <p>Log electrolyte mixes, tabs, broth or salt water and see today’s sodium in mg next to fluid and caffeine.</p>
         </article>
         <article class="feature">
           <h3>Paced reminders</h3>
@@ -172,28 +174,28 @@
   </section>
   <section>
     <div class="section-inner">
-      <h2>Progress without clutter.</h2>
-      <p class="lede">A calm Today view, useful progress history, guided programs, and quick drink logging keep the habit visible without turning it into another inbox.</p>
+      <h2>On your wrist, on your run, over your week.</h2>
+      <p class="lede">Runner presets give you a starting point for a flask. Match the numbers to your label, then log it mid-run from Apple Watch.</p>
       <div class="showcase">
-        <img src="assets/hydrate-today-sodium.png" alt="Hydrate Today dashboard">
-        <img src="Hydrate/launch-assets/screenshots_framed_6.5in/light/2_beverages.png" alt="Hydrate beverage logging">
-        <img src="Hydrate/launch-assets/screenshots_framed_6.5in/light/3_progress.png" alt="Hydrate progress insights">
+        <img src="assets/shot-watch.webp" width="720" height="1561" loading="lazy" alt="Hydrate quick-log favourites on iPhone, with a 17 oz electrolyte drink logged on Apple Watch">
+        <img src="assets/shot-runners.webp" width="720" height="1561" loading="lazy" alt="Hydrate runner starting points for an electrolyte flask, with today’s sodium on Apple Watch">
+        <img src="assets/shot-progress.webp" width="720" height="1561" loading="lazy" alt="Hydrate weekly progress with goal days and averages">
       </div>
     </div>
   </section>
   <section class="privacy">
     <div class="section-inner">
-      <h2>No account. No third-party analytics.</h2>
-      <p class="lede">Your hydration history stays local to your device. Apple Health writeback is optional and only happens with explicit permission.</p>
+      <h2>No account, and diagnostics are off until you turn them on.</h2>
+      <p class="lede">Your drink history stays on your device. Apple Health is optional and only connects with your permission.</p>
       <a class="button primary" href="privacy.html">Read the Privacy Policy</a>
     </div>
   </section>
   <section class="cta">
     <div class="section-inner">
       <h2>Start tracking today.</h2>
-      <p class="lede">Daily logging is free. Hydrate Pro adds weekly reflections, programs, CSV export, deeper history, and advanced reminders.</p>
+      <p class="lede">Daily logging is free. Hydrate Pro is optional and adds 7- and 30-day sodium trends, longer history, guided routines and data export.</p>
       <div class="actions">
-        <a class="button primary" href="https://apps.apple.com/app/id6760869789">Open Hydrate on the App Store</a>
+        <a class="button primary" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_home_footer&amp;mt=8">Open Hydrate on the App Store</a>
         <a href="https://launchonwatch.com/apps/hydrate-electrolyte-tracker" title="Hydrate on Launch on Watch"><img src="https://launchonwatch.com/badge/hydrate-electrolyte-tracker.svg" alt="Hydrate on Launch on Watch" width="240" height="54" loading="lazy" /></a> <a href="https://nativeshelf.com?ref=badge" target="_blank" title="Featured on NativeShelf.com"><img src="https://nativeshelf.com/badge/dark.png?v=6" alt="Featured on NativeShelf.com" width="232" height="68" loading="lazy" /></a>
       </div>
     </div>
@@ -202,7 +204,7 @@
 <footer>
   <div class="section-inner">
     <span>© 2026 Alexander Mackenzie</span>
-    <span><a href="press.html">Press</a> · <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Also by Alexander: <a href="https://apps.apple.com/app/id6791003743">Forge</a> · <a href="https://apps.apple.com/app/id6792442777">SipSmart</a></span>
+    <span><a href="sodium-calculator.html">Sodium calculator</a> · <a href="press.html">Press</a> · <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Also by Alexander: <a href="https://apps.apple.com/app/apple-store/id6791003743?pt=128543160&amp;ct=web_hydrate&amp;mt=8">Forge</a> · <a href="https://apps.apple.com/app/apple-store/id6792442777?pt=128543160&amp;ct=web_hydrate&amp;mt=8">SipSmart</a></span>
   </div>
 </footer>
 </body>
