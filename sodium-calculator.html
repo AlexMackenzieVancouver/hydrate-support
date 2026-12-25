@@ -35,6 +35,7 @@
   .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
   label { display:block; font-weight:700; }
   .hint { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  p.hint { margin:12px 0 0; }
   input,select { width:100%; min-height:48px; margin-top:6px; padding:0 12px; font:inherit; color:var(--ink); background:var(--white); border:1px solid var(--field); border-radius:8px; }
   input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
   .result { margin-top:26px; padding:24px; background:var(--aqua); border-radius:8px; font-variant-numeric:tabular-nums; }
@@ -54,6 +55,8 @@
   <h1>How much sodium is in your bottle?</h1>
   <p class="lede">Enter what’s on your electrolyte label. You’ll get the sodium per bottle, per litre and for the whole outing.</p>
   <fieldset aria-label="Your mix">
+    <label style="margin-bottom:18px">Start from a common mix<span class="hint">fills in the sodium for one serving, or type your own below</span>
+      <select id="mix"><option value="">My own mix</option></select></label>
     <div class="grid">
       <label>Sodium per serving<span class="hint">mg, from the label</span><input id="mg" type="number" inputmode="decimal" min="0" max="10000" step="10" value="500"></label>
       <label>Servings per bottle<span class="hint">scoops, sticks or tabs</span><input id="servings" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="1"></label>
@@ -66,7 +69,9 @@
     <div class="big" id="perBottle">500 mg per bottle</div>
     <p id="perLitre">1,000 mg per litre</p>
     <p id="total">1,000 mg of sodium and 1,000 mL of fluid in total</p>
+    <p id="shop" hidden></p>
   </div>
+  <p class="hint" id="mixNote">Mix figures are from US labels, checked in December 2026. Recipes change and other countries can differ, so go by your own packet.</p>
 
   <h2>Convert salt to sodium</h2>
   <p>Table salt is about 39% sodium by weight, so 1 g of salt has roughly 393 mg of sodium. Labels in some countries list salt and others list sodium, which makes two mixes look very different when they aren’t.</p>
@@ -88,6 +93,32 @@
   var id = function (x) { return document.getElementById(x); };
   var num = function (x) { var v = parseFloat(id(x).value); return isFinite(v) && v > 0 ? v : 0; };
   var fmt = function (v) { return Math.round(v).toLocaleString('en-US'); };
+  // Label sodium per serving, in alphabetical order. This is a shortcut for typing, not a ranking.
+  var MIXES = [
+    { name: 'DripDrop (1 stick)', mg: 330, search: 'DripDrop electrolyte powder' },
+    { name: 'Liquid I.V. Hydration Multiplier (1 stick)', mg: 500, search: 'Liquid I.V. Hydration Multiplier' },
+    { name: 'LMNT (1 stick)', mg: 1000, search: 'LMNT electrolyte drink mix' },
+    { name: 'Nuun Sport (1 tablet)', mg: 300, search: 'Nuun Sport electrolyte tablets' },
+    { name: 'Redmond Re-Lyte Hydration (1 scoop)', mg: 810, search: 'Redmond Re-Lyte Hydration' }
+  ];
+  // Amazon Associates IDs. While these are empty no shop link or disclosure appears.
+  var SHOP_TAGS = { us: '', ca: '' };
+  MIXES.forEach(function (m, i) { var o = document.createElement('option'); o.value = String(i); o.textContent = m.name + ', ' + fmt(m.mg) + ' mg'; id('mix').appendChild(o); });
+  function showShop(m) {
+    var ca = /-CA$/i.test(navigator.language || '') && SHOP_TAGS.ca;
+    var tag = ca ? SHOP_TAGS.ca : SHOP_TAGS.us;
+    var box = id('shop');
+    box.textContent = '';
+    box.hidden = !(m && tag);
+    if (box.hidden) return;
+    var a = document.createElement('a');
+    a.href = 'https://www.amazon.' + (ca ? 'ca' : 'com') + '/s?k=' + encodeURIComponent(m.search) + '&tag=' + encodeURIComponent(tag);
+    a.rel = 'sponsored noopener';
+    a.target = '_blank';
+    a.textContent = 'See ' + m.name.replace(/ \(.*$/, '') + ' on Amazon (paid link)';
+    box.appendChild(a);
+    box.appendChild(document.createTextNode('. As an Amazon Associate I earn from qualifying purchases.'));
+  }
   function update() {
     var ml = num('size') * (id('unit').value === 'oz' ? 29.5735 : 1);
     var perBottle = num('mg') * num('servings');
@@ -103,6 +134,13 @@
     id('size').value = id('unit').value === 'oz' ? Math.round(v / 29.5735 * 10) / 10 : Math.round(v * 29.5735);
     update();
   });
+  id('mix').addEventListener('change', function () {
+    var m = id('mix').value === '' ? null : MIXES[Number(id('mix').value)];
+    if (m) { id('mg').value = m.mg; id('servings').value = 1; }
+    showShop(m);
+    update();
+  });
+  id('mg').addEventListener('input', function () { id('mix').value = ''; showShop(null); });
   ['mg','servings','size','bottles','salt'].forEach(function (x) { id(x).addEventListener('input', update); });
   update();
 })();
