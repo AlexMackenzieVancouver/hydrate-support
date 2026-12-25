@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6760869789">
+<title>Caffeine Calculator: How Much Is Left at Bedtime?</title>
+<meta name="description" content="Add today’s coffee, tea and energy drinks to estimate how much caffeine is still in your body at bedtime. Free, with no sign-up.">
+<link rel="canonical" href="https://alexmackenzievancouver.github.io/hydrate-support/caffeine-calculator.html">
+<link rel="icon" href="assets/icon-192.png">
+<meta property="og:title" content="Caffeine Calculator: How Much Is Left at Bedtime?">
+<meta property="og:description" content="Estimate the caffeine still in your body at bedtime from today’s drinks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexmackenzievancouver.github.io/hydrate-support/caffeine-calculator.html">
+<meta property="og:image" content="https://alexmackenzievancouver.github.io/hydrate-support/assets/og-today.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Caffeine Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://alexmackenzievancouver.github.io/hydrate-support/caffeine-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  :root { --ink:#13201f; --muted:#526665; --teal:#1f6f6b; --aqua:#eaf7f7; --line:#d9e4e1; --field:#7f9693; --paper:#fbfdfc; --white:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  a { color:var(--teal); }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px clamp(20px,4vw,56px); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  .navlinks { display:flex; gap:18px; }
+  .navlinks a { font-weight:700; text-decoration:none; }
+  main { width:min(860px,100%); margin:0 auto; padding:44px clamp(20px,4vw,40px) 64px; }
+  h1 { margin:0; font-size:clamp(32px,5vw,48px); line-height:1.1; text-wrap:balance; }
+  h2 { margin:44px 0 10px; font-size:26px; line-height:1.2; }
+  .lede { max-width:640px; margin:14px 0 28px; font-size:19px; color:var(--muted); }
+  fieldset { border:0; margin:0; padding:0; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  label { display:block; font-weight:700; }
+  .hint { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  input,select { width:100%; min-height:48px; margin-top:6px; padding:0 12px; font:inherit; color:var(--ink); background:var(--white); border:1px solid var(--field); border-radius:8px; }
+  input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  .result { margin-top:26px; padding:24px; background:var(--aqua); border-radius:8px; font-variant-numeric:tabular-nums; }
+  .big { font-size:40px; font-weight:800; line-height:1.1; }
+  .result p { margin:6px 0 0; }
+  .button { display:inline-flex; align-items:center; min-height:52px; margin-top:16px; padding:0 22px; border-radius:8px; background:var(--teal); color:var(--white); text-decoration:none; font-weight:800; }
+  footer { padding:24px clamp(20px,4vw,56px); color:var(--muted); border-top:1px solid var(--line); font-size:14px; }
+  @media (max-width:480px) { .navlinks a:first-child { display:none; } }
+
+  .drinks { display:grid; gap:10px; }
+  .drink { display:grid; grid-template-columns:minmax(0,1fr) minmax(136px,auto) 44px; gap:10px; align-items:end; }
+  .drink label { font-size:14px; }
+  .remove { min-height:48px; border:1px solid var(--field); border-radius:8px; background:var(--white); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .presets button { min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  svg { display:block; width:100%; height:auto; margin-top:18px; }
+  svg text { font:20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; fill:var(--muted); }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="">Hydrate</a>
+  <div class="navlinks"><a href="./">The app</a><a href="support.html">Support</a></div>
+</nav>
+<main>
+  <h1>How much caffeine is left at bedtime?</h1>
+  <p class="lede">Add what you drank today and when. You’ll get an estimate of the caffeine still in your body when you go to bed.</p>
+  <div class="presets" id="presets" role="group" aria-label="Add a drink"></div>
+  <div class="drinks" id="drinks"></div>
+  <div class="grid" style="margin-top:18px">
+    <label>Bedtime<input id="bed" type="time" value="22:30"></label>
+    <label>Half-life<span class="hint">hours for half of it to leave your body</span><input id="half" type="number" inputmode="decimal" min="1.5" max="15" step="0.5" value="5"></label>
+  </div>
+  <div class="result" aria-live="polite">
+    <div class="big" id="left">0 mg</div>
+    <p id="compare"></p>
+    <p id="total"></p>
+    <div id="chart"></div>
+  </div>
+  <h2>How it works</h2>
+  <p>In healthy people, about half of the caffeine is gone after roughly 5 hours. That varies a lot, from 1.5 to 9.5 hours (<a href="https://www.ncbi.nlm.nih.gov/books/NBK223808/">Institute of Medicine</a>). Smoking speeds it up. Pregnancy and birth control pills slow it down, and late in pregnancy it can take up to 15 hours (<a href="https://nutritionsource.hsph.harvard.edu/food-features/caffeine/">Harvard</a>). Change the half-life above to see what a slower or faster body would do.</p>
+  <p>The estimate halves each drink from the time you had it. Real caffeine takes 15 minutes to 2 hours to peak, so a drink in the last couple of hours is less certain.</p>
+  <h2>How much is in your drink?</h2>
+  <p>Caffeine varies between brands and cup sizes. The FDA lists these ranges for a 12 fl oz drink: brewed coffee 113 to 247 mg, black tea 71 mg, green tea 37 mg, soft drinks 23 to 83 mg and energy drinks 41 to 246 mg. The buttons use the middle of each range, so type your own number if you know it.</p>
+  <p>The FDA cites 400 mg a day as an amount not generally linked to negative effects for most adults (<a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much">FDA</a>).</p>
+  <h2>Keep a running total on your iPhone</h2>
+  <p>Hydrate is a free iPhone and Apple Watch app. One tap logs the drink with its caffeine, next to your water for the day.</p>
+  <a class="button" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_caffeine_calc&amp;mt=8">Get Hydrate on the App Store</a>
+  <h2>What this doesn’t tell you</h2>
+  <p>It’s an estimate, not a measurement, and it can’t say how you’ll sleep. If you’re pregnant, trying to be or breastfeeding, take medicine, or have a heart condition, ask a doctor or pharmacist what’s right for you.</p>
+</main>
+<footer>General information, not medical advice. <a href="./">Hydrate</a> · <a href="sodium-calculator.html">Sodium calculator</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
+<script>
+(function () {
+  var id = function (x) { return document.getElementById(x); };
+  // Middle of the FDA range for a 12 fl oz drink.
+  var PRESETS = [['Coffee', 180], ['Black tea', 71], ['Green tea', 37], ['Soft drink', 53], ['Energy drink', 144]];
+  var drinks = [{ name: 'Coffee', mg: 180, time: '08:00' }, { name: 'Coffee', mg: 180, time: '14:00' }];
+  var DAY = 1440;
+  function minutes(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
+  // Times before 4 am belong to the end of the same day, so a 1 am bedtime comes after dinner.
+  function dayTime(t) { var m = minutes(t); return m === null ? null : (m < 240 ? m + DAY : m); }
+  function leftAt(when, half) {
+    return drinks.reduce(function (sum, d) {
+      var t = dayTime(d.time);
+      return t === null || t > when ? sum : sum + d.mg * Math.pow(0.5, (when - t) / 60 / half);
+    }, 0);
+  }
+  function clock(m) { var h = Math.floor(m / 60) % 24, x = m % 60; return (h % 12 || 12) + (x ? ':' + String(x).padStart(2, '0') : '') + (h < 12 ? ' am' : ' pm'); }
+  function field(labelText, input) { var l = document.createElement('label'); l.textContent = labelText; l.appendChild(input); return l; }
+  function drawRows() {
+    var box = id('drinks'); box.textContent = '';
+    drinks.forEach(function (d, i) {
+      var row = document.createElement('div'); row.className = 'drink';
+      var mg = document.createElement('input'); mg.type = 'number'; mg.inputMode = 'numeric'; mg.min = 0; mg.max = 1000; mg.value = d.mg;
+      mg.addEventListener('input', function () { var v = parseFloat(mg.value); d.mg = isFinite(v) && v > 0 ? Math.min(v, 1000) : 0; update(); });
+      var t = document.createElement('input'); t.type = 'time'; t.value = d.time;
+      t.addEventListener('input', function () { d.time = t.value; update(); });
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'remove'; x.textContent = '×'; x.setAttribute('aria-label', 'Remove ' + d.name + ' at ' + d.time);
+      x.addEventListener('click', function () { drinks.splice(i, 1); drawRows(); update(); });
+      row.appendChild(field(d.name + ', mg', mg)); row.appendChild(field('Time', t)); row.appendChild(x); box.appendChild(row);
+    });
+  }
+  PRESETS.forEach(function (p) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = '+ ' + p[0];
+    b.addEventListener('click', function () {
+      var now = new Date(); if (drinks.length >= 12) return;
+      drinks.push({ name: p[0], mg: p[1], time: String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') });
+      drawRows(); update();
+    });
+    id('presets').appendChild(b);
+  });
+  function update() {
+    var half = Math.min(15, Math.max(1.5, parseFloat(id('half').value) || 5));
+    var bed = dayTime(id('bed').value); if (bed === null) return;
+    var left = leftAt(bed, half);
+    id('left').textContent = 'About ' + Math.round(left) + ' mg at ' + clock(bed);
+    var after = drinks.filter(function (d) { var t = dayTime(d.time); return t !== null && t > bed; }).length;
+    var teas = left / 71;
+    id('compare').textContent = (left < 1 ? 'Close to none by this estimate.' : teas < 0.95 ? 'About ' + Math.round(teas * 100) + '% of what’s in a 12 fl oz black tea.' : 'About the same as ' + (teas < 1.05 ? 'one 12 fl oz black tea.' : teas.toFixed(1) + ' black teas of 12 fl oz each.')) + (after ? ' Drinks after bedtime aren’t counted.' : '');
+    var total = drinks.reduce(function (s, d) { return s + d.mg; }, 0);
+    id('total').textContent = Math.round(total) + ' mg today' + (total > 400 ? ', above the 400 mg the FDA cites for most adults.' : '.');
+    chart(bed, half);
+  }
+  function chart(bed, half) {
+    var times = drinks.map(function (d) { return dayTime(d.time); }).filter(function (t) { return t !== null; });
+    var box = id('chart'); if (!times.length) { box.textContent = ''; return; }
+    var from = Math.min.apply(null, times), to = Math.max(bed + 480, from + 60), pts = [], max = 1;
+    for (var m = from; m <= to; m += 10) { var v = leftAt(m, half); pts.push([m, v]); max = Math.max(max, v); }
+    var W = 640, H = 260, L = 8, R = 8, T = 26, B = 34;
+    var X = function (m) { return L + (m - from) / (to - from) * (W - L - R); }, Y = function (v) { return H - B - v / max * (H - T - B); };
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('');
+    var bx = X(bed), by = Y(leftAt(bed, half)), end = bx > W * 0.7;
+    box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Estimated caffeine through the day, highest at ' + Math.round(max) + ' mg">' +
+      '<path d="' + line + 'L' + X(pts[pts.length - 1][0]).toFixed(1) + ' ' + (H - B) + 'L' + L + ' ' + (H - B) + 'Z" fill="#1f6f6b" opacity=".14"/>' +
+      '<path d="' + line + '" fill="none" stroke="#1f6f6b" stroke-width="2.5"/>' +
+      '<line x1="' + bx + '" x2="' + bx + '" y1="' + T + '" y2="' + (H - B) + '" stroke="#13201f" stroke-dasharray="4 4"/><circle cx="' + bx + '" cy="' + by + '" r="5" fill="#13201f"/>' +
+      '<text x="' + (bx + (end ? -8 : 8)) + '" y="' + (T + 12) + '" text-anchor="' + (end ? 'end' : 'start') + '">Bedtime</text>' +
+      '<text x="' + L + '" y="' + (H - 6) + '">' + clock(from) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + clock(to) + '</text></svg>';
+  }
+  ['bed', 'half'].forEach(function (x) { id(x).addEventListener('input', update); });
+  drawRows(); update();
+})();
+</script>
+</body>
+</html>
