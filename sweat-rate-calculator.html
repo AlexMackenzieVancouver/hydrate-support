@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6760869789">
+<title>Sweat Rate Calculator: How Much You Sweat Per Hour</title>
+<meta name="description" content="Weigh yourself before and after a run or ride to get your sweat rate per hour in litres and ounces. Free, lb or kg, no sign-up.">
+<link rel="canonical" href="https://alexmackenzievancouver.github.io/hydrate-support/sweat-rate-calculator.html">
+<link rel="icon" href="assets/icon-192.png">
+<meta property="og:title" content="Sweat Rate Calculator: How Much You Sweat Per Hour">
+<meta property="og:description" content="Weigh yourself before and after a run or ride to get your sweat rate per hour in litres and ounces. Free, lb or kg, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexmackenzievancouver.github.io/hydrate-support/sweat-rate-calculator.html">
+<meta property="og:image" content="https://alexmackenzievancouver.github.io/hydrate-support/assets/og-today.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sweat Rate Calculator","applicationCategory":"HealthApplication","operatingSystem":"Web","url":"https://alexmackenzievancouver.github.io/hydrate-support/sweat-rate-calculator.html","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+  :root { --ink:#13201f; --muted:#526665; --teal:#1f6f6b; --aqua:#eaf7f7; --line:#d9e4e1; --field:#7f9693; --paper:#fbfdfc; --white:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  a { color:var(--teal); }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px clamp(20px,4vw,56px); border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
+  .brand img { width:34px; height:34px; border-radius:8px; }
+  .navlinks { display:flex; gap:18px; }
+  .navlinks a { font-weight:700; text-decoration:none; }
+  main { width:min(860px,100%); margin:0 auto; padding:44px clamp(20px,4vw,40px) 64px; }
+  h1 { margin:0; font-size:clamp(32px,5vw,48px); line-height:1.1; text-wrap:balance; }
+  h2 { margin:44px 0 10px; font-size:26px; line-height:1.2; }
+  .lede { max-width:640px; margin:14px 0 28px; font-size:19px; color:var(--muted); }
+  fieldset { border:0; margin:0; padding:0; }
+  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  label { display:block; font-weight:700; }
+  .hint { display:block; font-weight:400; font-size:14px; color:var(--muted); }
+  input,select { width:100%; min-height:48px; margin-top:6px; padding:0 12px; font:inherit; color:var(--ink); background:var(--white); border:1px solid var(--field); border-radius:8px; }
+  input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  .result { margin-top:26px; padding:24px; background:var(--aqua); border-radius:8px; font-variant-numeric:tabular-nums; }
+  .big { font-size:40px; font-weight:800; line-height:1.1; }
+  .result p { margin:6px 0 0; }
+  .button { display:inline-flex; align-items:center; min-height:52px; margin-top:16px; padding:0 22px; border-radius:8px; background:var(--teal); color:var(--white); text-decoration:none; font-weight:800; }
+  footer { padding:24px clamp(20px,4vw,56px); color:var(--muted); border-top:1px solid var(--line); font-size:14px; }
+  @media (max-width:480px) { .navlinks a:first-child { display:none; } }
+
+  .drinks { display:grid; gap:10px; }
+  .drink { display:grid; grid-template-columns:minmax(0,1fr) minmax(136px,auto) 44px; gap:10px; align-items:end; }
+  .drink label { font-size:14px; }
+  .remove { min-height:48px; border:1px solid var(--field); border-radius:8px; background:var(--white); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+  .presets button { min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; cursor:pointer; }
+  button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
+  svg { display:block; width:100%; height:auto; margin-top:18px; }
+  svg text { font:20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; fill:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } th,td { text-align:left; padding:12px 10px 12px 0; position:relative; border-bottom:1px solid var(--line); } th { font-size:15px; color:var(--muted); } td:last-child,th:last-child { text-align:right; padding-right:0; } @media (max-width:480px) { td { font-size:15px; } } .add { min-width:44px; min-height:44px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; } .tally { position:sticky; bottom:0; margin-top:18px; padding:16px 20px; background:var(--aqua); border-radius:8px; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; } .tally b { font-size:24px; } .tally button { min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; cursor:pointer; }
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Primary">
+  <a class="brand" href="./"><img src="assets/icon-192.png" alt="">Hydrate</a>
+  <div class="navlinks"><a href="./">The app</a><a href="support.html">Support</a></div>
+</nav>
+<main>
+  <h1>Sweat rate calculator</h1>
+  <p class="lede">Weigh yourself before and after training, and note what you drank. You’ll get how much you sweat in an hour.</p>
+  <fieldset aria-label="Your workout">
+    <div class="grid">
+      <label>Units<select id="u"><option value="us">Pounds and fluid ounces</option><option value="m">Kilograms and millilitres</option></select></label>
+      <label>Weight before<span class="hint" id="wu">lb</span><input id="a" type="number" inputmode="decimal" min="30" max="700" step="any" value="165"></label>
+      <label>Weight after<span class="hint" id="wu2">lb, dried off</span><input id="b" type="number" inputmode="decimal" min="30" max="700" step="any" value="163.5"></label>
+      <label>Drank during<span class="hint" id="fu">fl oz</span><input id="d" type="number" inputmode="decimal" min="0" max="10000" step="any" value="16"></label>
+      <label>Bathroom stops<span class="hint">0.3 L is a fair guess for each</span><select id="p"><option value="0">None</option><option value="1">1</option><option value="2">2</option></select></label>
+      <label>Minutes<span class="hint">45 to 120 works best</span><input id="t" type="number" inputmode="numeric" min="5" max="1000" value="60"></label>
+    </div>
+  </fieldset>
+  <div class="result" aria-live="polite">
+    <div class="big" id="out"></div>
+    <p id="lost"></p>
+    <p id="pct"></p>
+  </div>
+  <h2>How to get a good reading</h2>
+  <ul>
+    <li>Use the bathroom first, then weigh yourself with as little on as you can.</li>
+    <li>Train for about an hour and keep track of what you drink.</li>
+    <li>Towel off and weigh yourself again in the same clothes, or none.</li>
+    <li>Repeat it on a hot day and a cool day. Your sweat rate can be very different.</li>
+  </ul>
+  <h2>What to do with the number</h2>
+  <p>It tells you how much you lose, not how much you have to drink. Replacing all of it is hard, and you don’t need to. The National Athletic Trainers’ Association suggests not letting your weight drop by more than about 2 per cent during exercise.</p>
+  <p>Drinking more than you sweat is dangerous. If you weigh more after a long workout than before it, you drank too much, so drink less next time.</p>
+  <p class="hint">The formula is weight lost, plus what you drank, minus urine, divided by hours. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/">NATA position statement, 2017</a>.</p>
+  <h2>Track it on your wrist</h2>
+  <p>Hydrate is a free iPhone and Apple Watch app. Save the bottle you train with, sodium included, and log it in one tap.</p>
+  <a class="button" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_sweat_calc&amp;mt=8">Get Hydrate on the App Store</a>
+  <h2>More tools</h2>
+  <p><a href="sodium-calculator.html">How much sodium is in your bottle?</a> · <a href="caffeine-calculator.html">How much caffeine is left at bedtime?</a></p>
+  <h2>What this doesn’t tell you</h2>
+  <p>It’s an estimate. After two or three hours, some of the weight you lose is fuel, not sweat. If you have kidney or heart disease, or a doctor has set you a fluid limit, follow their advice.</p>
+</main>
+<footer>General information, not medical advice. <a href="./">Hydrate</a> · <a href="caffeine-calculator.html">Caffeine calculator</a> · <a href="caffeine-in-drinks.html">Caffeine in drinks</a> · <a href="sweat-rate-calculator.html">Sweat rate</a> · <a href="sodium-calculator.html">Sodium calculator</a> · <a href="privacy.html">Privacy</a></footer>
+<script>
+(function () {
+  var id = function (x) { return document.getElementById(x); }, n = function (x) { return parseFloat(id(x).value); }, last = 'us';
+  function one(v, p) { return v.toLocaleString('en-US', { minimumFractionDigits: p, maximumFractionDigits: p }); }
+  function run() {
+    var us = id('u').value === 'us', a = n('a'), b = n('b'), d = n('d') || 0, t = n('t');
+    if (id('u').value !== last) {
+      var k = us ? 2.20462 : 1 / 2.20462, f = us ? 1 / 29.5735 : 29.5735;
+      if (a) { a = Math.round(a * k * 100) / 100; id('a').value = a; } if (b) { b = Math.round(b * k * 100) / 100; id('b').value = b; } if (d) { d = us ? Math.round(d * f) : Math.round(d * f / 10) * 10; id('d').value = d; }
+      last = id('u').value;
+    }
+    id('wu').textContent = us ? 'lb' : 'kg'; id('wu2').textContent = (us ? 'lb' : 'kg') + ', dried off'; id('fu').textContent = us ? 'fl oz' : 'mL';
+    if (!(a > 0) || !(b > 0) || !(t > 0)) { id('out').textContent = 'Fill in your weights and minutes'; id('lost').textContent = id('pct').textContent = ''; return; }
+    var kg = us ? 0.453592 : 1, L = us ? 0.0295735 : 0.001, drop = (a - b) * kg, sweat = drop + d * L - n('p') * 0.3, rate = sweat / (t / 60), pct = (a - b) / a * 100;
+    if (sweat <= 0) { id('out').textContent = 'Check your numbers'; id('lost').textContent = 'These add up to no sweat at all. Weigh yourself in the same clothes both times, dried off.'; id('pct').textContent = ''; return; }
+    id('out').textContent = us ? one(rate * 33.814, 0) + ' fl oz an hour' : one(rate, 2) + ' L an hour';
+    id('lost').textContent = 'That’s ' + (us ? one(rate, 2) + ' litres' : one(rate * 33.814, 0) + ' fl oz') + ' an hour, and ' + (us ? one(sweat * 33.814, 0) + ' fl oz' : one(sweat, 2) + ' L') + ' of sweat in total.' + (rate > 3.5 ? ' That’s unusually high, so check your weights.' : '');
+    id('pct').textContent = pct < -0.05 ? 'You finished heavier than you started, which means you drank more than you lost. Drink less next time.' : pct > 2 ? 'You finished ' + one(pct, 1) + ' per cent lighter. That’s past the 2 per cent mark, so plan to drink a bit more next time.' : 'You finished ' + one(Math.abs(pct), 1) + ' per cent lighter, inside the 2 per cent mark.';
+  }
+  ['u', 'a', 'b', 'd', 'p', 't'].forEach(function (x) { id(x).addEventListener('input', run); }); run();
+})();
+</script>
+</body>
+</html>
