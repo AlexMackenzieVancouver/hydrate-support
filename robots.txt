@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://hydrate-caffeine.vercel.app/sitemap.xml
+Sitemap: https://hydratecaffeineapp.vercel.app/sitemap.xml
