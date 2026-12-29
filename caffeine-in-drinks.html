@@ -3,94 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="apple-itunes-app" content="app-id=6760869789">
 <title>Caffeine in Coffee, Tea, Cola and Energy Drinks (mg Chart)</title>
-<meta name="description" content="A chart of how much caffeine is in coffee, espresso, tea, cola and energy drinks, with a counter to add up your day against 400 mg.">
-<link rel="canonical" href="https://alexmackenzievancouver.github.io/hydrate-support/caffeine-in-drinks.html">
-<link rel="icon" href="assets/icon-192.png">
-<meta property="og:title" content="Caffeine in Coffee, Tea, Cola and Energy Drinks (mg Chart)">
-<meta property="og:description" content="A chart of how much caffeine is in coffee, espresso, tea, cola and energy drinks, with a counter to add up your day against 400 mg.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://alexmackenzievancouver.github.io/hydrate-support/caffeine-in-drinks.html">
-<meta property="og:image" content="https://alexmackenzievancouver.github.io/hydrate-support/assets/og-today.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How much caffeine is in your drink?","datePublished":"2026-12-28","author":{"@type":"Organization","name":"Hydrate"},"mainEntityOfPage":"https://alexmackenzievancouver.github.io/hydrate-support/caffeine-in-drinks.html"}
-</script>
-<style>
-  :root { --ink:#13201f; --muted:#526665; --teal:#1f6f6b; --aqua:#eaf7f7; --line:#d9e4e1; --field:#7f9693; --paper:#fbfdfc; --white:#fff; }
-  * { box-sizing:border-box; }
-  body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
-  a { color:var(--teal); }
-  .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px clamp(20px,4vw,56px); border-bottom:1px solid var(--line); }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--ink); text-decoration:none; }
-  .brand img { width:34px; height:34px; border-radius:8px; }
-  .navlinks { display:flex; gap:18px; }
-  .navlinks a { font-weight:700; text-decoration:none; }
-  main { width:min(860px,100%); margin:0 auto; padding:44px clamp(20px,4vw,40px) 64px; }
-  h1 { margin:0; font-size:clamp(32px,5vw,48px); line-height:1.1; text-wrap:balance; }
-  h2 { margin:44px 0 10px; font-size:26px; line-height:1.2; }
-  .lede { max-width:640px; margin:14px 0 28px; font-size:19px; color:var(--muted); }
-  fieldset { border:0; margin:0; padding:0; }
-  .grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-  label { display:block; font-weight:700; }
-  .hint { display:block; font-weight:400; font-size:14px; color:var(--muted); }
-  input,select { width:100%; min-height:48px; margin-top:6px; padding:0 12px; font:inherit; color:var(--ink); background:var(--white); border:1px solid var(--field); border-radius:8px; }
-  input:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
-  .result { margin-top:26px; padding:24px; background:var(--aqua); border-radius:8px; font-variant-numeric:tabular-nums; }
-  .big { font-size:40px; font-weight:800; line-height:1.1; }
-  .result p { margin:6px 0 0; }
-  .button { display:inline-flex; align-items:center; min-height:52px; margin-top:16px; padding:0 22px; border-radius:8px; background:var(--teal); color:var(--white); text-decoration:none; font-weight:800; }
-  footer { padding:24px clamp(20px,4vw,56px); color:var(--muted); border-top:1px solid var(--line); font-size:14px; }
-  @media (max-width:480px) { .navlinks a:first-child { display:none; } }
-
-  .drinks { display:grid; gap:10px; }
-  .drink { display:grid; grid-template-columns:minmax(0,1fr) minmax(136px,auto) 44px; gap:10px; align-items:end; }
-  .drink label { font-size:14px; }
-  .remove { min-height:48px; border:1px solid var(--field); border-radius:8px; background:var(--white); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; }
-  .presets { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
-  .presets button { min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; cursor:pointer; }
-  button:focus-visible { outline:3px solid var(--teal); outline-offset:2px; }
-  svg { display:block; width:100%; height:auto; margin-top:18px; }
-  svg text { font:20px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; fill:var(--muted); }
-  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; } th,td { text-align:left; padding:12px 10px 12px 0; position:relative; border-bottom:1px solid var(--line); } th { font-size:15px; color:var(--muted); } td:last-child,th:last-child { text-align:right; padding-right:0; } @media (max-width:480px) { td { font-size:15px; } } .add { min-width:44px; min-height:44px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; font-weight:700; cursor:pointer; } .tally { position:sticky; bottom:0; margin-top:18px; padding:16px 20px; background:var(--aqua); border-radius:8px; display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; } .tally b { font-size:24px; } .tally button { min-height:44px; padding:0 14px; border:1px solid var(--field); border-radius:22px; background:var(--white); color:var(--ink); font:inherit; cursor:pointer; }
-</style>
+<link rel="canonical" href="https://hydrate-caffeine.vercel.app/caffeine-in-drinks.html">
+<meta http-equiv="refresh" content="0; url=https://hydrate-caffeine.vercel.app/caffeine-in-drinks.html">
 </head>
-<body>
-<nav class="nav" aria-label="Primary">
-  <a class="brand" href="./"><img src="assets/icon-192.png" alt="">Hydrate</a>
-  <div class="navlinks"><a href="./">The app</a><a href="support.html">Support</a></div>
-</nav>
-<main>
-  <h1>How much caffeine is in your drink?</h1>
-  <p class="lede">Average amounts for common drinks. Tap + to add up your day.</p>
-  <table><thead><tr><th scope="col">Drink</th><th scope="col">Size</th><th scope="col">Caffeine</th><td></td></tr></thead><tbody id="rows"><tr><td>Coffee, filter drip</td><td>8 oz<br>237 mL</td><td>179 mg</td><td><button type="button" class="add" data-mg="179" aria-label="Add one coffee, filter drip">+</button></td></tr><tr><td>Coffee, brewed</td><td>8 oz<br>237 mL</td><td>135 mg</td><td><button type="button" class="add" data-mg="135" aria-label="Add one coffee, brewed">+</button></td></tr><tr><td>Coffee, percolated</td><td>8 oz<br>237 mL</td><td>118 mg</td><td><button type="button" class="add" data-mg="118" aria-label="Add one coffee, percolated">+</button></td></tr><tr><td>Instant coffee</td><td>8 oz<br>237 mL</td><td>76 to 106 mg</td><td><button type="button" class="add" data-mg="91" aria-label="Add one instant coffee">+</button></td></tr><tr><td>Espresso</td><td>1 oz<br>30 mL</td><td>63 mg</td><td><button type="button" class="add" data-mg="63" aria-label="Add one espresso">+</button></td></tr><tr><td>Decaf coffee</td><td>8 oz<br>237 mL</td><td>3 mg</td><td><button type="button" class="add" data-mg="3" aria-label="Add one decaf coffee">+</button></td></tr><tr><td>Black or green tea, brewed</td><td>8 oz<br>237 mL</td><td>30 to 50 mg</td><td><button type="button" class="add" data-mg="40" aria-label="Add one black or green tea, brewed">+</button></td></tr><tr><td>Bottled black tea</td><td>8 oz<br>237 mL</td><td>26 mg</td><td><button type="button" class="add" data-mg="26" aria-label="Add one bottled black tea">+</button></td></tr><tr><td>Decaf tea</td><td>8 oz<br>237 mL</td><td>0 mg</td><td><button type="button" class="add" data-mg="0" aria-label="Add one decaf tea">+</button></td></tr><tr><td>Cola</td><td>12 oz can<br>355 mL</td><td>36 to 46 mg</td><td><button type="button" class="add" data-mg="41" aria-label="Add one cola">+</button></td></tr><tr><td>Diet cola</td><td>12 oz can<br>355 mL</td><td>39 to 50 mg</td><td><button type="button" class="add" data-mg="45" aria-label="Add one diet cola">+</button></td></tr><tr><td>Energy drink</td><td>8 oz<br>237 mL</td><td>79 mg</td><td><button type="button" class="add" data-mg="79" aria-label="Add one energy drink">+</button></td></tr><tr><td>Energy shot</td><td>2 oz<br>60 mL</td><td>200 mg</td><td><button type="button" class="add" data-mg="200" aria-label="Add one energy shot">+</button></td></tr><tr><td>Chocolate milk</td><td>8 oz<br>237 mL</td><td>8 mg</td><td><button type="button" class="add" data-mg="8" aria-label="Add one chocolate milk">+</button></td></tr><tr><td>Hot chocolate, from a packet</td><td>8 oz<br>237 mL</td><td>5 mg</td><td><button type="button" class="add" data-mg="5" aria-label="Add one hot chocolate, from a packet">+</button></td></tr></tbody></table>
-  <div class="tally" aria-live="polite"><b id="sum">0 mg</b><span id="say">Tap + beside a drink.</span><button type="button" id="undo">Undo</button><button type="button" id="clear">Start over</button></div>
-  <h2>Your cup is probably bigger</h2>
-  <p>These are for 8 oz cups, and a medium coffee to go is often 12 to 16 oz. At 16 oz, double the number. Beans, roast and brewing time change it too, so check the brand’s own figure when there is one.</p>
-  <h2>How much is a lot?</h2>
-  <p>Health Canada recommends no more than 400 mg a day for healthy adults, which is about three 8 oz cups of brewed coffee. For people who are pregnant, planning to be or breastfeeding, it’s 300 mg. Children should have much less.</p>
-  <h2>Why your afternoon coffee matters</h2>
-  <p>About half the caffeine from a drink is still in your body roughly five hours later, and that varies a lot between people. <a href="caffeine-calculator.html">See how much is left at bedtime</a>.</p>
-  <h2>Count it as you go</h2>
-  <p>Hydrate is a free iPhone and Apple Watch app. One tap logs your usual coffee, and you see roughly how much caffeine is still active and how much will be left at midnight.</p>
-  <a class="button" href="https://apps.apple.com/app/apple-store/id6760869789?pt=128543160&amp;ct=web_caffeine_chart&amp;mt=8">Get Hydrate on the App Store</a>
-  <h2>Where the numbers come from</h2>
-  <p>Espresso, bottled tea, energy drinks and energy shots are from the <a href="https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372">Mayo Clinic</a>. Everything else is from <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/food-additives/caffeine-foods.html">Health Canada</a>. Where a source gives a range, the counter uses the middle. If you take medicine or have a heart condition, ask a doctor or pharmacist how much is right for you.</p>
-</main>
-<footer>General information, not medical advice. <a href="./">Hydrate</a> · <a href="caffeine-calculator.html">Caffeine calculator</a> · <a href="caffeine-in-drinks.html">Caffeine in drinks</a> · <a href="sweat-rate-calculator.html">Sweat rate</a> · <a href="sodium-calculator.html">Sodium calculator</a> · <a href="privacy.html">Privacy</a></footer>
-<script>
-(function () {
-  var list = [], sum = document.getElementById('sum'), say = document.getElementById('say');
-  function show() {
-    var t = list.reduce(function (a, b) { return a + b; }, 0);
-    sum.textContent = t.toLocaleString('en-US') + ' mg';
-    say.textContent = !list.length ? 'Tap + beside a drink.' : t > 400 ? 'Above the 400 mg a day Health Canada recommends for healthy adults.' : (400 - t) + ' mg below the 400 mg a day limit for healthy adults.';
-  }
-  document.getElementById('rows').addEventListener('click', function (e) { var b = e.target.closest('.add'); if (b) { list.push(Number(b.dataset.mg)); show(); } });
-  document.getElementById('undo').addEventListener('click', function () { list.pop(); show(); });
-  document.getElementById('clear').addEventListener('click', function () { list = []; show(); });
-})();
-</script>
-</body>
+<body><p>This page has moved to <a href="https://hydrate-caffeine.vercel.app/caffeine-in-drinks.html">https://hydrate-caffeine.vercel.app/caffeine-in-drinks.html</a></p></body>
 </html>
