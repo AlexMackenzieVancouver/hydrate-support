@@ -2,25 +2,14 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "hydrate-caffeine.vercel.app"
         }
       ],
-      "destination": "https://hydratecaffeineapp.vercel.app/",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "hydrate-caffeine.vercel.app"
-        }
-      ],
-      "destination": "https://hydratecaffeineapp.vercel.app/:path*",
+      "destination": "https://hydratecaffeineapp.vercel.app/$1",
       "permanent": true
     }
   ]
