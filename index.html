@@ -64,13 +64,13 @@
     position:absolute;
     inset:0;
     background:
-      linear-gradient(90deg, rgba(12,31,31,.88), rgba(12,31,31,.58) 44%, rgba(12,31,31,.12)),
-      url("assets/hydrate-today-sodium.png") right 14% center / min(47vw,520px) auto no-repeat,
+      linear-gradient(90deg, rgba(12,31,31,.88), rgba(12,31,31,.58) 44%, rgba(12,31,31,0) 56%),
+      url("assets/hydrate-today-sodium.png") right 8% top 92px / min(34vw,430px) auto no-repeat,
       #173f3f;
   }
-  .hero-inner { position:relative; z-index:1; width:min(760px,100%); color:var(--white); }
+  .hero-inner { position:relative; z-index:1; width:min(600px,52%); color:var(--white); }
   .eyebrow { margin:0 0 12px; font-weight:800; color:#bfe2db; }
-  h1 { margin:0; font-size:clamp(44px,7vw,84px); line-height:1; letter-spacing:0; }
+  h1 { margin:0; font-size:clamp(42px,5.2vw,72px); line-height:1; letter-spacing:0; }
   .hero p { max-width:650px; margin:22px 0 0; font-size:clamp(18px,2vw,24px); color:#eef9f7; }
   .actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
   .button {
@@ -115,7 +115,9 @@
         url("assets/hydrate-today-sodium.png") center 68px / min(72vw,360px) auto no-repeat,
         #173f3f;
     }
-    .hero-inner { padding-top:48vh; }
+    .hero-inner { width:100%; padding-top:48vh; }
+    .navlinks a { font-size:14px; white-space:nowrap; }
+    .navlinks a:first-child { display:none; }
     .features, .showcase { grid-template-columns:1fr; }
   }
 </style>
@@ -142,6 +144,7 @@
 </nav>
 <header class="hero">
   <div class="hero-inner">
+    <p id="offer" hidden style="margin:0 0 18px;font-size:18px"><a href="free-pro.html" style="color:#fff;font-weight:800">Lifetime Pro is free on January 2 and 3. How to get it</a></p>
     <p class="eyebrow">For iPhone and Apple Watch</p>
     <h1>Hydrate: Caffeine Tracker</h1>
     <p>Track coffee, water and electrolyte mixes in one tap on iPhone or Apple Watch. See caffeine, fluid, and sodium from logged drinks together.</p>
@@ -207,5 +210,6 @@
     <span><a href="caffeine-calculator.html">Caffeine calculator</a> · <a href="caffeine-in-drinks.html">Caffeine in drinks</a> · <a href="sweat-rate-calculator.html">Sweat rate calculator</a> · <a href="sodium-calculator.html">Sodium calculator</a> · <a href="press.html">Press</a> · <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · Also by Alexander: <a href="https://apps.apple.com/app/apple-store/id6791003743?pt=128543160&amp;ct=web_hydrate&amp;mt=8">Forge</a> · <a href="https://apps.apple.com/app/apple-store/id6792442777?pt=128543160&amp;ct=web_hydrate&amp;mt=8">SipSmart</a></span>
   </div>
 </footer>
+<script>if (new Date() < new Date(2027, 0, 4)) document.getElementById("offer").hidden = false;</script>
 </body>
 </html>
