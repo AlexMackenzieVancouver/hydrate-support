@@ -11,6 +11,11 @@
       ],
       "destination": "https://hydratecaffeineapp.vercel.app/$1",
       "permanent": true
+    },
+    {
+      "source": "/free-pro.html",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
